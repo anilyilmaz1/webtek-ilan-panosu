@@ -136,3 +136,44 @@ footer {
   color: #64748b;
   border-top: 1px solid var(--kenarlik);
 }
+
+#durum {
+  font-weight: 600;
+  color: var(--ana);
+  margin: 0.75rem 0;
+}
+
+#durum[data-durum="hata"] {
+  color: #b91c1c;
+}
+
+#ilanlar {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.kart {
+  background-color: var(--kart-arka);
+  border: 1px solid var(--kenarlik);
+  border-top: 4px solid var(--ana);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.kart h3 {
+  margin: 0;
+  color: var(--ana-koyu);
+  font-size: 1.15rem;
+}
+
+.kart p {
+  margin: 0;
+  font-size: 0.95rem;
+}
