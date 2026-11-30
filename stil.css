@@ -177,3 +177,43 @@ footer {
   margin: 0;
   font-size: 0.95rem;
 }
+
+.filtreler {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  background-color: var(--kart-arka);
+  padding: 1rem;
+  border: 1px solid var(--kenarlik);
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+
+.filtreler label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.filtreler input,
+.filtreler select {
+  width: 100%;
+  padding: 0.55rem;
+  border: 1px solid var(--kenarlik);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.filtreler input:focus,
+.filtreler select:focus {
+  outline: 2px solid var(--ana);
+  border-color: var(--ana);
+}
+
+.kart-basvur {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.9rem;
+}
