@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "baslik": "Ön Yüz (Frontend) Geliştirme Stajyeri",
+    "sirket": "Anadolu Yazılım A.Ş.",
+    "sehir": "İstanbul (Hibrit)",
+    "alan": "Ön yüz",
+    "tur": "Staj",
+    "sonTarih": "2026-12-20"
+  },
+  {
+    "id": 2,
+    "baslik": "Arka Uç (Backend) Yazılım Uzmanı",
+    "sirket": "Marmara Bilişim Sistemleri",
+    "sehir": "Ankara",
+    "alan": "Arka uç",
+    "tur": "Tam zamanlı",
+    "sonTarih": "2026-12-25"
+  },
+  {
+    "id": 3,
+    "baslik": "Veri Analizi ve İş Zekası Stajyeri",
+    "sirket": "Kuzey Veri Teknolojileri",
+    "sehir": "Uzaktan",
+    "alan": "Veri",
+    "tur": "Staj",
+    "sonTarih": "2026-12-18"
+  },
+  {
+    "id": 4,
+    "baslik": "Sistem ve Ağ Yönetimi Stajyeri",
+    "sirket": "Sakarya Teknokent Bilişim",
+    "sehir": "Sakarya",
+    "alan": "Sistem",
+    "tur": "Staj",
+    "sonTarih": "2026-12-22"
+  },
+  {
+    "id": 5,
+    "baslik": "Full Stack Web Geliştirici",
+    "sirket": "Bulut Çözümleri Ltd.",
+    "sehir": "İzmir (Hibrit)",
+    "alan": "Ön yüz",
+    "tur": "Tam zamanlı",
+    "sonTarih": "2026-12-30"
+  },
+  {
+    "id": 6,
+    "baslik": "Veri Mühendisliği Aday Mühendisi",
+    "sirket": "Akıllı Sistemler Ar-Ge",
+    "sehir": "İstanbul",
+    "alan": "Veri",
+    "tur": "Yarı zamanlı",
+    "sonTarih": "2026-12-28"
+  }
+]
