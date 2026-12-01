@@ -1,98 +1,96 @@
-const durum = document.querySelector("#durum");
+const ADRES = "./ilanlar.json";
+
+const durumEl = document.querySelector("#durum");
 const ilanListesi = document.querySelector("#ilanlar");
 const aramaKutusu = document.querySelector("#arama");
-const alanSecimi = document.querySelector("#alan-filtre");
-const formAlanSecimi = document.querySelector("#ilgi-alani");
+const alanSecimi = document.querySelector("#alan");
 
-let tumIlanlar = [];
+let ilanlar = [];
 
-const alanDegerEslesmesi = {
-  "Ön yüz": "on-yuz",
-  "Arka uç": "arka-uc",
-  "Veri": "veri",
-  "Sistem": "sistem"
+const alanEtiketleri = {
+  "on-yuz": "Ön yüz",
+  "arka-uc": "Arka uç",
+  "veri": "Veri",
+  "sistem": "Sistem"
 };
 
-function ilanlariCiz(liste) {
+const turEtiketleri = {
+  "staj": "Staj",
+  "is": "İş"
+};
+
+function durum(durumKodu, metin) {
+  durumEl.dataset.durum = durumKodu;
+  durumEl.textContent = metin;
+}
+
+function ciz(liste) {
   ilanListesi.innerHTML = "";
 
-  if (tumIlanlar.length === 0) {
-    durum.textContent = "Şu anda açık ilan bulunmuyor.";
-    return;
-  }
-
   if (liste.length === 0) {
-    durum.textContent = "Arama kriterlerinize uygun ilan bulunamadı.";
+    durum("bos", "Arama kriterlerinize uygun ilan bulunamadı.");
     return;
   }
 
-  durum.textContent = `${tumIlanlar.length} ilandan ${liste.length} tanesi gösteriliyor.`;
+  durum("veri", `${ilanlar.length} ilandan ${liste.length} tanesi gösteriliyor.`);
 
   liste.forEach((ilan) => {
     const li = document.createElement("li");
     li.className = "kart";
+    li.dataset.id = ilan.id;
 
     const baslik = document.createElement("h3");
-    baslik.textContent = ilan.baslik;
+    baslik.textContent = ilan.pozisyon;
 
-    const sirket = document.createElement("p");
-    sirket.textContent = `Kurum: ${ilan.sirket} · ${ilan.sehir}`;
+    const firma = document.createElement("p");
+    firma.textContent = `Kurum: ${ilan.firma} · ${ilan.sehir}`;
 
     const detay = document.createElement("p");
-    detay.textContent = `Alan: ${ilan.alan} · Tür: ${ilan.tur}`;
+    const alanAdi = alanEtiketleri[ilan.alan] || ilan.alan;
+    const turAdi = turEtiketleri[ilan.tur] || ilan.tur;
+    detay.textContent = `Alan: ${alanAdi} · Tür: ${turAdi}`;
+
+    const aciklama = document.createElement("p");
+    aciklama.textContent = ilan.aciklama;
 
     const tarih = document.createElement("p");
-    tarih.textContent = `Son Başvuru: ${ilan.sonTarih}`;
+    tarih.textContent = `Son Başvuru: ${ilan.sonBasvuru}`;
 
-    const basvurDugmesi = document.createElement("button");
-    basvurDugmesi.type = "button";
-    basvurDugmesi.className = "kart-basvur";
-    basvurDugmesi.textContent = "Bu İlan İçin Başvur";
-    basvurDugmesi.addEventListener("click", () => {
-      if (formAlanSecimi && alanDegerEslesmesi[ilan.alan]) {
-        formAlanSecimi.value = alanDegerEslesmesi[ilan.alan];
-      }
-      document.querySelector("#basvuru-bolumu").scrollIntoView({ behavior: "smooth" });
-    });
-
-    li.append(baslik, sirket, detay, tarih, basvurDugmesi);
+    li.append(baslik, firma, detay, aciklama, tarih);
     ilanListesi.appendChild(li);
   });
 }
 
-function filtrele() {
+function suz() {
   const aranan = aramaKutusu.value.trim().toLocaleLowerCase("tr-TR");
   const secilenAlan = alanSecimi.value;
 
-  const filtrelenmis = tumIlanlar.filter((ilan) => {
+  const filtrelenmis = ilanlar.filter((ilan) => {
     const alanUygun = secilenAlan === "" || ilan.alan === secilenAlan;
-    const metin = `${ilan.baslik} ${ilan.sirket} ${ilan.sehir}`.toLocaleLowerCase("tr-TR");
+    const metin = `${ilan.pozisyon} ${ilan.firma}`.toLocaleLowerCase("tr-TR");
     const aramaUygun = aranan === "" || metin.includes(aranan);
     return alanUygun && aramaUygun;
   });
 
-  ilanlariCiz(filtrelenmis);
+  ciz(filtrelenmis);
 }
 
-async function ilanlariYukle() {
-  durum.textContent = "İlanlar yükleniyor...";
-  durum.removeAttribute("data-durum");
+async function baslat() {
+  durum("yukleniyor", "İlanlar yükleniyor...");
 
   try {
-    const yanit = await fetch("./ilanlar.json");
+    const yanit = await fetch(ADRES);
     if (!yanit.ok) {
-      throw new Error(`Sunucu hatası: ${yanit.status}`);
+      throw new Error(`HTTP ${yanit.status}`);
     }
-    tumIlanlar = await yanit.json();
-    ilanlariCiz(tumIlanlar);
+    ilanlar = await yanit.json();
+    suz();
   } catch (hata) {
-    durum.textContent = "İlanlar yüklenirken bir sorun oluştu. Lütfen daha sonra tekrar deneyin.";
-    durum.dataset.durum = "hata";
-    console.error("İlan yükleme hatası:", hata);
+    durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
 }
 
-aramaKutusu.addEventListener("input", filtrele);
-alanSecimi.addEventListener("change", filtrele);
+aramaKutusu.addEventListener("input", suz);
+alanSecimi.addEventListener("change", suz);
 
-ilanlariYukle();
+baslat();
