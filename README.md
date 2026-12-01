@@ -1,30 +1,20 @@
 # Staj ve İş İlanı Panosu
 
-Web Teknolojileri dersi kapsamında geliştirilen; anlamsal HTML5 iskeleti, CSS özel değişkenleri, duyarlı (responsive) CSS Grid düzeni, istemci tarafı form doğrulaması ve JSON tabanlı dinamik ilan filtreleme özelliklerine sahip tek sayfalık web uygulamasıdır.
+**Geliştirici:** Anıl Yılmaz  
+**Canlı Site:** https://anilyilmaz1.github.io/webtek-ilan-panosu/
 
-## Canlı Önizleme
+## Proje Adımları
 
-- **GitHub Pages:** https://anilyilmaz1.github.io/webtek-ilan-panosu/
+- **Adım 0 – Depo ve Yayın:** `webtek-ilan-panosu` deposu oluşturuldu ve GitHub Pages üzerinden yayına alındı.
+- **Adım 1 – Anlamsal İskelet:** `header`, `nav`, `main`, `section` ve `footer` etiketleriyle erişilebilir HTML5 sayfa yapısı kuruldu.
+- **Adım 2 – Başvuru Formu:** HTML5 doğrulama öznitelikleri (`required`, `type="email"`, `type="url"`, `pattern`) ve `form.js` ile sayfa yenilenmeden çalışan başvuru formu eklendi.
+- **Adım 3 – Tema:** `stil.css` içinde `:root` özel değişkenleri ve `hsl()` renk fonksiyonu kullanılarak kişisel tema oluşturuldu.
+- **Adım 4 – Duyarlı Izgara:** `repeat(auto-fit, minmax(300px, 1fr))` CSS Grid yapısıyla mobil ve geniş ekranlara uyumlu kart düzeni kuruldu.
+- **Adım 5 – Dinamik Veri:** `fetch` ve `async/await` kullanılarak 10 ilanlık `ilanlar.json` dosyasından kartlar dinamik üretildi ve `#durum` üzerinde `data-durum` yönetimi eklendi.
+- **Adım 6 – Süzgeç ve Arama:** `#arama` metin girişi ve `#alan` seçim kutusuyla pozisyon, firma ve alana göre anlık filtreleme sağlandı.
+- **Adım 7 – Başvuracaklarım Listesi:** Olay delegasyonu ve `localStorage` (`basvuracaklarim`) kullanılarak seçilen ilanların tarayıcıda kalıcı olarak saklanması ve `#liste-sayisi` sayacı eklendi.
+- **Adım 8 – ES Modülleri:** Veri getirme işlevi `veri.js` modülüne taşınarak `import` / `export` yapısıyla `app.js` dosyasından ayrıştırıldı.
 
-## Özellikler
+## Yapay Zekâ Kullanımı
 
-- **Anlamsal Yapı ve Erişilebilirlik:** `header`, `nav`, `main`, `section`, `footer` etiketleri ve ekran okuyucu uyumlu `role="status"` bildirim alanları.
-- **Kişiselleştirilmiş Tema:** `:root` üzerinde tanımlı `--ton` ve `hsl()` renk değişkenleri ile tutarlı renk paleti.
-- **Duyarlı Izgara (Responsive Grid):** `repeat(auto-fit, minmax(300px, 1fr))` kuralı ile mobil, tablet ve masaüstü ekranlara otomatik uyum.
-- **Dinamik Veri ve Filtreleme:** `fetch` API ile `ilanlar.json` dosyasından asenkron veri çekme, metin araması ve alana göre anlık filtreleme.
-- **HTML5 Form Doğrulaması:** `required`, `type="email"`, `pattern` ve `type="url"` kuralları ile tarayıcı tabanlı doğrulama.
-
-## Dosya Yapısı
-
-- `index.html`: Sayfa iskeleti, filtreleme alanı ve başvuru formu.
-- `stil.css`: Renk değişkenleri, duyarlı ızgara düzeni ve form stilleri.
-- `app.js`: JSON verisini yükleme, güvenli DOM oluşturma ve filtreleme mantığı.
-- `form.js`: Başvuru formu gönderim ve geri bildirim yönetimi.
-- `ilanlar.json`: Örnek staj ve iş ilanları veri kaynağı.
-
-## Yerelde Çalıştırma
-
-`fetch` API güvenlik politikaları (CORS) nedeniyle projenin bir yerel sunucu üzerinden açılması gerekir:
-
-1. Depoyu klonlayın: `git clone https://github.com/anilyilmaz1/webtek-ilan-panosu.git`
-2. Klasörü VS Code ile açın ve **Live Server** eklentisi üzerinden **Go Live** seçeneğini çalıştırın.
+Adımların planlanması, CSS Grid ve `localStorage` hata yakalama (`try/catch`) kontrolleri ile ES modül yapısının doğrulanmasında yapay zekâ desteğinden yararlanıldı; üretilen tüm kodlar Live Server ve tarayıcı geliştirici araçlarıyla test edilerek doğrulandı.
