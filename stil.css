@@ -217,3 +217,38 @@ footer {
   padding: 0.45rem 0.9rem;
   font-size: 0.9rem;
 }
+
+#ilanlar-bolumu h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#liste-sayisi {
+  font-size: 0.95rem;
+  font-weight: 600;
+  background-color: var(--ana-acik);
+  color: var(--ana-koyu);
+  border: 1px solid var(--ana);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+.basvur {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.basvur[aria-pressed="true"] {
+  background-color: var(--kart-arka);
+  color: var(--ana);
+  border: 2px solid var(--ana);
+}
+
+.basvur[aria-pressed="true"]:hover {
+  background-color: var(--ana-acik);
+}

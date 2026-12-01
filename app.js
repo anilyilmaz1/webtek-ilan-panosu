@@ -1,11 +1,14 @@
 const ADRES = "./ilanlar.json";
+const DEPOLAMA_ANAHTARI = "basvuracaklarim";
 
 const durumEl = document.querySelector("#durum");
 const ilanListesi = document.querySelector("#ilanlar");
 const aramaKutusu = document.querySelector("#arama");
 const alanSecimi = document.querySelector("#alan");
+const listeSayisiEl = document.querySelector("#liste-sayisi");
 
 let ilanlar = [];
+let basvuracaklarim = listeyiOku();
 
 const alanEtiketleri = {
   "on-yuz": "Ön yüz",
@@ -18,6 +21,26 @@ const turEtiketleri = {
   "staj": "Staj",
   "is": "İş"
 };
+
+function listeyiOku() {
+  try {
+    const kayit = localStorage.getItem(DEPOLAMA_ANAHTARI);
+    if (!kayit) return [];
+    const dizi = JSON.parse(kayit);
+    return Array.isArray(dizi) ? dizi.map(Number) : [];
+  } catch (hata) {
+    console.warn("Bozuk localStorage verisi sıfırlandı:", hata);
+    return [];
+  }
+}
+
+function listeyiKaydet() {
+  localStorage.setItem(DEPOLAMA_ANAHTARI, JSON.stringify(basvuracaklarim));
+}
+
+function sayaciGuncelle() {
+  listeSayisiEl.textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
+}
 
 function durum(durumKodu, metin) {
   durumEl.dataset.durum = durumKodu;
@@ -56,7 +79,14 @@ function ciz(liste) {
     const tarih = document.createElement("p");
     tarih.textContent = `Son Başvuru: ${ilan.sonBasvuru}`;
 
-    li.append(baslik, firma, detay, aciklama, tarih);
+    const listedeMi = basvuracaklarim.includes(ilan.id);
+    const dugme = document.createElement("button");
+    dugme.type = "button";
+    dugme.className = "basvur";
+    dugme.textContent = listedeMi ? "Listemden çıkar" : "Listeme ekle";
+    dugme.setAttribute("aria-pressed", String(listedeMi));
+
+    li.append(baslik, firma, detay, aciklama, tarih, dugme);
     ilanListesi.appendChild(li);
   });
 }
@@ -75,7 +105,26 @@ function suz() {
   ciz(filtrelenmis);
 }
 
+ilanListesi.addEventListener("click", (olay) => {
+  const dugme = olay.target.closest("button.basvur");
+  if (!dugme) return;
+
+  const kart = dugme.closest("li.kart");
+  const ilanId = Number(kart.dataset.id);
+
+  if (basvuracaklarim.includes(ilanId)) {
+    basvuracaklarim = basvuracaklarim.filter((id) => id !== ilanId);
+  } else {
+    basvuracaklarim.push(ilanId);
+  }
+
+  listeyiKaydet();
+  sayaciGuncelle();
+  suz();
+});
+
 async function baslat() {
+  sayaciGuncelle();
   durum("yukleniyor", "İlanlar yükleniyor...");
 
   try {
