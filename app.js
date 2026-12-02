@@ -93,13 +93,15 @@ function ciz(liste) {
   });
 }
 
+const norm = (s) => s.toLocaleLowerCase("tr-TR").replaceAll("ı", "i");
+
 function suz() {
-  const aranan = aramaKutusu.value.trim().toLocaleLowerCase("tr-TR");
+  const aranan = norm(aramaKutusu.value.trim());
   const secilenAlan = alanSecimi.value;
 
   const filtrelenmis = ilanlar.filter((ilan) => {
     const alanUygun = secilenAlan === "" || ilan.alan === secilenAlan;
-    const metin = `${ilan.pozisyon} ${ilan.firma}`.toLocaleLowerCase("tr-TR");
+    const metin = norm(`${ilan.pozisyon} ${ilan.firma}`);
     const aramaUygun = aranan === "" || metin.includes(aranan);
     return alanUygun && aramaUygun;
   });
@@ -113,16 +115,20 @@ ilanListesi.addEventListener("click", (olay) => {
 
   const kart = dugme.closest("li.kart");
   const ilanId = Number(kart.dataset.id);
+  const listedeMi = basvuracaklarim.includes(ilanId);
 
-  if (basvuracaklarim.includes(ilanId)) {
+  if (listedeMi) {
     basvuracaklarim = basvuracaklarim.filter((id) => id !== ilanId);
   } else {
     basvuracaklarim.push(ilanId);
   }
 
+  const yeniDurum = !listedeMi;
+  dugme.textContent = yeniDurum ? "Listemden çıkar" : "Listeme ekle";
+  dugme.setAttribute("aria-pressed", String(yeniDurum));
+
   listeyiKaydet();
   sayaciGuncelle();
-  suz();
 });
 
 async function baslat() {

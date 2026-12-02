@@ -3,18 +3,18 @@
 **Geliştirici:** Anıl Yılmaz  
 **Canlı Site:** https://anilyilmaz1.github.io/webtek-ilan-panosu/
 
-## Proje Adımları
+## Adımlarda Yaptıklarım
 
-- **Adım 0 – Depo ve Yayın:** `webtek-ilan-panosu` deposu oluşturuldu ve GitHub Pages üzerinden yayına alındı.
-- **Adım 1 – Anlamsal İskelet:** `header`, `nav`, `main`, `section` ve `footer` etiketleriyle erişilebilir HTML5 sayfa yapısı kuruldu.
-- **Adım 2 – Başvuru Formu:** HTML5 doğrulama öznitelikleri (`required`, `type="email"`, `type="url"`, `pattern`) ve `form.js` ile sayfa yenilenmeden çalışan başvuru formu eklendi.
-- **Adım 3 – Tema:** `stil.css` içinde `:root` özel değişkenleri ve `hsl()` renk fonksiyonu kullanılarak kişisel tema oluşturuldu.
-- **Adım 4 – Duyarlı Izgara:** `repeat(auto-fit, minmax(300px, 1fr))` CSS Grid yapısıyla mobil ve geniş ekranlara uyumlu kart düzeni kuruldu.
-- **Adım 5 – Dinamik Veri:** `fetch` ve `async/await` kullanılarak 10 ilanlık `ilanlar.json` dosyasından kartlar dinamik üretildi ve `#durum` üzerinde `data-durum` yönetimi eklendi.
-- **Adım 6 – Süzgeç ve Arama:** `#arama` metin girişi ve `#alan` seçim kutusuyla pozisyon, firma ve alana göre anlık filtreleme sağlandı.
-- **Adım 7 – Başvuracaklarım Listesi:** Olay delegasyonu ve `localStorage` (`basvuracaklarim`) kullanılarak seçilen ilanların tarayıcıda kalıcı olarak saklanması ve `#liste-sayisi` sayacı eklendi.
-- **Adım 8 – ES Modülleri:** Veri getirme işlevi `veri.js` modülüne taşınarak `import` / `export` yapısıyla `app.js` dosyasından ayrıştırıldı.
+- **Adım 0:** `webtek-ilan-panosu` reposunu açtım ve GitHub Pages üzerinden yayına aldım.
+- **Adım 1:** `header`, `nav`, `main`, `section` ve `footer` etiketleriyle sayfanın temel HTML iskeletini kurdum.
+- **Adım 2:** Başvuru formunu HTML5 doğrulama kurallarıyla (`required`, `pattern`, `type="url"`) hazırladım ve sayfa yenilenmeden mesaj göstermesi için `form.js` dosyasını yazdım.
+- **Adım 3:** `stil.css` içinde `:root` değişkenleri ve öğrenci numaramdan hesapladığım `--ton: 1` değeriyle sayfa temasını oluşturdum.
+- **Adım 4:** İlan kartlarının mobilde tek sütun, geniş ekranda çok sütun görünmesi için CSS Grid kullandım.
+- **Adım 5:** `ilanlar.json` dosyasına 2 yeni ilan ekleyip toplam 10 ilanı `fetch` ile çektim ve `#durum` alanıyla yükleme/hata durumlarını yönettim.
+- **Adım 6:** `#arama` kutusu ve `#alan` seçim kutusunu birbirine bağlayarak ilanların anlık filtrelenmesini sağladım.
+- **Adım 7:** Kartlara eklediğim düğmelerle seçilen ilanların `localStorage` (`basvuracaklarim`) içinde tutulmasını ve başlık yanındaki sayacın güncellenmesini sağladım.
+- **Adım 8:** Veri çekme işlevini `veri.js` dosyasına ayırıp ES modülü (`import` / `export`) yapısına geçtim.
 
 ## Yapay Zekâ Kullanımı
 
-Adımların planlanması, CSS Grid ve `localStorage` hata yakalama (`try/catch`) kontrolleri ile ES modül yapısının doğrulanmasında yapay zekâ desteğinden yararlanıldı; üretilen tüm kodlar Live Server ve tarayıcı geliştirici araçlarıyla test edilerek doğrulandı.
+Adım sıralamasını kontrol etmek, `app.js` içindeki Türkçe küçük harf normalizasyonu ile `localStorage` bozuk veri (`try/catch`) kontrolünü doğrulamak ve `stil.css` grid yapısını gözden geçirmek için yapay zekâdan yararlandım. Tüm değişiklikleri Live Server ve tarayıcı DevTools araçlarıyla test ettim.

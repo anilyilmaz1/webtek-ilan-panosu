@@ -211,13 +211,6 @@ footer {
   border-color: var(--ana);
 }
 
-.kart-basvur {
-  margin-top: auto;
-  align-self: flex-start;
-  padding: 0.45rem 0.9rem;
-  font-size: 0.9rem;
-}
-
 #ilanlar-bolumu h2 {
   display: flex;
   justify-content: space-between;
